@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────
+#  VibeVoicer — AI Storytelling Assistant
+#  requirements.txt
+# ─────────────────────────────────────────────────────────
+
+# ── Core UI ──────────────────────────────────────────────
+gradio>=4.44.0
+
+# ── VibeVoice / Hugging Face ─────────────────────────────
+# The VibeVoice package (installed from GitHub) brings in
+# its own transformers/torch pins, so we list only the HF
+# packages that are always required regardless of device.
+transformers>=4.46.0
+huggingface_hub>=0.23.0
+accelerate>=0.33.0
+safetensors>=0.4.3
+
+# ── Audio processing ─────────────────────────────────────
+soundfile>=0.12.1           # read/write WAV
+pydub>=0.25.1               # WAV → MP3 conversion (needs ffmpeg)
+numpy>=1.24.0
+
+# ── Torch — install GPU build manually if you have a CUDA GPU
+# See README.md § GPU Setup for the correct pip command.
+torch>=2.1.0
+
+# ── Utilities ────────────────────────────────────────────
+python-dotenv>=1.0.0        # load .env at startup
+loguru>=0.7.2               # pretty structured logging
+tqdm>=4.66.0                # progress bars during model download

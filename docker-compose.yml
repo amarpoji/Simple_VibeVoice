@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  vibevoicer:
+    build: .
+    container_name: vibevoicer
+    ports:
+      - "7860:7860"
+    volumes:
+      # Persist generated audio and history outside the container
+      - ./outputs:/app/outputs
+    env_file:
+      - .env
+    environment:
+      - VIBEVOICE_MODEL=${VIBEVOICE_MODEL:-realtime}
+      - DEVICE=${DEVICE:-auto}
+    restart: unless-stopped
+
+  # ── GPU variant (uncomment if you have NVIDIA Docker runtime) ──────────
+  # vibevoicer-gpu:
+  #   build: .
+  #   container_name: vibevoicer-gpu
+  #   ports:
+  #     - "7860:7860"
+  #   volumes:
+  #     - ./outputs:/app/outputs
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     - DEVICE=cuda
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   restart: unless-stopped

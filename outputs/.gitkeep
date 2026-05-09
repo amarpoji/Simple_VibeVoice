@@ -1,0 +1,3 @@
+# outputs/.gitkeep
+# This file exists so the outputs/ directory is tracked by Git,
+# even though the actual audio files and history.jsonl are .gitignored.
